@@ -1,0 +1,8 @@
+/* Minimal App styles */
+body {
+  margin: 0;
+}
+
+.app-root {
+  min-height: 100vh;
+}
