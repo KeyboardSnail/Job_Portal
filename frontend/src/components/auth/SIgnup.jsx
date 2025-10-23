@@ -34,20 +34,18 @@ const Signup = () => {
     }
     const submitHandler = async (e) => {
         e.preventDefault();
-        const formData = new FormData();    //formdata object
-        formData.append("fullname", input.fullname);
-        formData.append("email", input.email);
-        formData.append("phoneNumber", input.phoneNumber);
-        formData.append("password", input.password);
-        formData.append("role", input.role);
-        if (input.file) {
-            formData.append("file", input.file);
-        }
+        // Build JSON payload (backend parses JSON). File uploads are not handled here.
+        const payload = {
+            fullname: input.fullname,
+            email: input.email,
+            phoneNumber: input.phoneNumber,
+            password: input.password,
+            role: input.role,
+        };
 
         try {
             dispatch(setLoading(true));
-            const res = await axios.post(`${USER_API_END_POINT}/register`, formData, {
-                headers: { 'Content-Type': "multipart/form-data" },
+            const res = await axios.post(`${USER_API_END_POINT}/register`, payload, {
                 withCredentials: true,
             });
             if (res.data.success) {
@@ -56,7 +54,8 @@ const Signup = () => {
             }
         } catch (error) {
             console.log(error);
-            toast.error(error.response.data.message);
+            const msg = error?.response?.data?.message || error.message || 'Something went wrong';
+            toast.error(msg);
         } finally{
             dispatch(setLoading(false));
         }
